@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber & AI Intel Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen">
+
+    <header class="border-b border-gray-800 bg-gray-950 p-6 shadow-md">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wider text-cyan-400">⚡ CYBER & AI INTEL</h1>
+            <span class="bg-cyan-950 text-cyan-400 text-xs px-3 py-1 rounded-full font-mono border border-cyan-800">Live Workspace</span>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-6">
+        <h2 class="text-xl font-semibold mb-6 text-gray-400">Latest Security Intel Feed</h2>
+        
+        <div class="space-y-4">
+            {% for item in news %}
+            <div class="bg-gray-950 border border-gray-800 rounded-lg p-5 hover:border-cyan-500 transition-colors duration-200">
+                <a href="{{ item.link }}" target="_blank" class="text-lg font-medium text-white hover:text-cyan-400 transition-colors">
+                    {{ item.title }}
+                </a>
+                <p class="text-gray-400 text-sm mt-2">{{ item.description }}</p>
+                <div class="mt-4">
+                    <a href="{{ item.link }}" target="_blank" class="text-xs text-cyan-400 underline font-mono">Read Full Intel Report →</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+</body>
+</html>
